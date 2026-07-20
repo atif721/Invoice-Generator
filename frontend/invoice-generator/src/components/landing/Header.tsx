@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FileText, Menu, X } from "lucide-react";
+import ProfileDropDown from "../layouts/ProfileDropDown";
 
 const Header = () => {
   const [isSrolled, setIsScrolled] = useState(false);
@@ -8,10 +9,10 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const isAuthenticated = true;
-  const user = { name: "Atif", email: "helloiamatif@gmail.com" };
+  const user = { name: "Atif", email: "helloiamatif@gmail.com", avatar: "" };
   const logout = () => {};
 
-  const [profileDropDown, setProfileDropDown] = useState(false);
+  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -59,7 +60,17 @@ const Header = () => {
             </div>
             <div className="hidden items-center space-x-4 lg:flex">
               {isAuthenticated ? (
-                <ProfileDropDown isOpen={profileDropDownOpen} />
+                <ProfileDropDown
+                  isOpen={profileDropdownOpen}
+                  onToggle={(e) => {
+                    e.stopPropagation();
+                    setProfileDropdownOpen(!profileDropdownOpen);
+                  }}
+                  avatar={user?.avatar || ""}
+                  companyName={user?.name || ""}
+                  email={user?.email || ""}
+                  onLogut={logout}
+                />
               ) : (
                 <>
                   <Link
