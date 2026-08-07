@@ -1,6 +1,15 @@
 import { ChervonDown } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
+const ProfileDropDownProps = {
+  isOpen: boolean,
+  onToggle: () => void,
+  avatar: string,
+  companyName: string,
+  email: string,
+  onLogut: () => void
+};
+
 const ProfileDropDown = ({
   isOpen,
   onToggle,
@@ -10,7 +19,14 @@ const ProfileDropDown = ({
   onLogut,
 }) => {
   const navigate = useNavigate();
-  return <div>ProfileDropDown</div>;
+
+  return (
+    <div className="">
+      <button onClick={onToggle}>
+
+      </button>
+    </div>
+  );
 };
 
 export default ProfileDropDown;
