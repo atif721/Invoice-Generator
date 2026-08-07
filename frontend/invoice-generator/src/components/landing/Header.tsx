@@ -69,7 +69,7 @@ const Header = () => {
                   avatar={user?.avatar || ""}
                   companyName={user?.name || ""}
                   email={user?.email || ""}
-                  onLogut={logout}
+                  onLogout={logout}
                 />
               ) : (
                 <>
@@ -99,7 +99,6 @@ const Header = () => {
           </div>
         </div>
       </header>
-      ;
     </>
   );
 };
